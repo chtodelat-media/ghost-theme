@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{{asset "built/index.css"}}" />
-    <script src="{{asset "built/index.js"}}" defer></script>
+    <link rel="stylesheet" href="{{asset "css/editorial.css"}}" />
 
     <title>{{meta_title}}</title>
 
@@ -16,64 +16,32 @@
 <body class="{{body_class}}">
 <div class="gh-viewport">
 
-<header id="gh-head" class="gh-head">
-    <nav class="gh-head-inner gh-container">
-
-        <div class="gh-head-brand">
-            <a class="gh-head-logo" href="{{@site.url}}">
-                {{#if @site.logo}}
-                    <img src="{{@site.logo}}" alt="{{@site.title}}" />
-                {{else}}
-                    {{@site.title}}
-                {{/if}}
-            </a>
-            <a class="gh-burger" role="button" aria-label="menu">
-                <div class="gh-burger-box">
-                    <div class="gh-burger-inner"></div>
-                </div>
-            </a>
+<header class="masthead">
+    <nav class="wrap masthead-inner" aria-label="Основная навигация">
+        <div class="masthead-links">
+            <a class="nav-link" href="{{@site.url}}/#articles">Статьи</a>
+            {{#get "tags" filter="slug:spetsproekty" limit="1"}}
+                {{#foreach tags}}<a class="nav-link" href="{{url}}">Спецпроекты</a>{{/foreach}}
+            {{/get}}
         </div>
-        <div class="gh-head-menu">
-            {{navigation}}
-        </div>
-        <div class="gh-head-actions">
-            <div class="gh-head-actions-list">
-                {{search}}
-                {{#if @site.members_enabled}}
-                    {{^if @member}}
-                    <a class="gh-button" href="{{@site.signup_url}}">Subscribe</a>
-                    {{else}}
-                    <a class="gh-button" href="#/portal/account">Account</a>
-                    {{/if}}
-                {{/if}}
-            </div>
+        <a class="brand" href="{{@site.url}}" aria-label="{{@site.title}}">
+            <img src="{{asset "brand/logo.png"}}" alt="" width="110" height="67">
+        </a>
+        <div class="masthead-links masthead-right">
+            <a class="nav-link" href="{{@site.url}}/#redaction">О редакции</a>
+            <a class="nav-link" href="mailto:contact@chtodelat.press">Написать нам</a>
         </div>
     </nav>
 </header>
 
-<main class="gh-main">
+<main class="gh-main">{{{body}}}</main>
 
-    {{{body}}}
-    {{!-- All content gets inserted here, index.hbs, post.hbs, etc --}}
-
-</main>
-
-<footer class="gh-foot">
-    <div class="gh-container">
-        <div class="gh-foot-menu">
-            {{navigation type="secondary"}}
-        </div>
-        <div class="gh-foot-meta">
-            Published with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a>
-        </div>
-    </div>
+<footer class="wrap colophon">
+    <span>Стихийная редакция <span class="signature">«Что делать?»</span></span>
+    <span>♥️ Сделано в Саратове</span>
 </footer>
 
 </div>
-
-{{!-- <foot> --}}
 {{ghost_foot}}
-{{!-- Outputs important scripts - should always be included before closing body tag --}}
-
 </body>
 </html>

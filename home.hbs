@@ -1,0 +1,40 @@
+{{!< default}}
+<div class="wrap"{{#unless posts.[1]}} id="articles"{{/unless}}>
+    {{#foreach posts limit="1"}}
+    <article class="lead {{post_class}}">
+        <a class="lead-link{{#unless feature_image}} text-only{{/unless}}" href="{{url}}">
+            <div class="lead-copy">
+                <h1>{{title}}</h1>
+                {{#if excerpt}}<p>{{excerpt words="34"}}</p>{{/if}}
+                <span class="byline">{{authors autolink="false"}}</span>
+            </div>
+            {{#if feature_image}}
+            <img class="lead-image" src="{{img_url feature_image size="l"}}" alt="{{feature_image_alt}}" fetchpriority="high">
+            {{/if}}
+        </a>
+    </article>
+    {{/foreach}}
+
+    <div{{#if posts.[1]}} id="articles"{{/if}}>
+        {{#if posts.[1]}}
+        <section class="recent" aria-labelledby="recent-title">
+            <h2 id="recent-title">О чём мы ещё недавно писали…</h2>
+            <div class="story-grid">
+                {{#foreach posts from="2"}}{{> "card"}}{{/foreach}}
+            </div>
+            {{#if pagination.next}}{{pagination}}{{/if}}
+        </section>
+        {{/if}}
+    </div>
+
+    <section class="redaction" id="redaction">
+        <div>
+            <h2>Стихийная редакция</h2>
+            <img src="{{asset "brand/volga.svg"}}" width="53" height="53" alt="">
+        </div>
+        <div class="redaction-copy">
+            <p>«Что делать?» — это стихийная редакция. Мы не профессиональные редакторы и не журналисты. Мы жители города, решившие в свободное время заняться журналистикой.</p>
+            <p>Мы пишем только о том, о чём сами хотели бы почитать. Наши проекты крайне стихийны. Ничего не обещаем, но будьте готовы ко всему.</p>
+        </div>
+    </section>
+</div>

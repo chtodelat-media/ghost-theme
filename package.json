@@ -1,15 +1,11 @@
 {
-    "name": "ghost-starter-theme",
-    "description": "A starter theme for Ghost theme development",
-    "demo": "https://starter.ghost.io",
-    "version": "1.0.0",
+    "name": "chtodelat",
+    "description": "Тема саратовской редакции «Что делать?»",
+    "version": "0.1.0",
     "engines": {
         "ghost": ">=5.0.0"
     },
     "license": "MIT",
-    "screenshots": {
-        "desktop": "assets/screenshot-desktop.jpg"
-    },
     "scripts": {
         "dev": "rollup -c --environment BUILD:development -w",
         "build": "rollup -c --environment BUILD:production",
@@ -21,9 +17,8 @@
     },
     "packageManager": "pnpm@12.21.0",
     "author": {
-        "name": "Ghost Foundation",
-        "email": "hello@ghost.org",
-        "url": "https://ghost.org"
+        "name": "Стихийная редакция «Что делать?»",
+        "email": "contact@chtodelat.press"
     },
     "gpm": {
         "type": "theme",
@@ -37,12 +32,6 @@
         "theme",
         "ghost-theme"
     ],
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/TryGhost/Starter.git"
-    },
-    "bugs": "https://github.com/TryGhost/Starter/issues",
-    "contributors": "https://github.com/TryGhost/Starter/graphs/contributors",
     "devDependencies": {
         "@babel/core": "8.1.3",
         "@babel/preset-env": "8.0.7",
@@ -64,7 +53,7 @@
     ],
     "config": {
         "card_assets": true,
-        "posts_per_page": 15,
+        "posts_per_page": 9,
         "image_sizes": {
             "xxs": {
                 "width": 30
