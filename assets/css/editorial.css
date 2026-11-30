@@ -60,7 +60,7 @@ html, body, .gh-viewport { background: var(--paper); color: var(--ink); }
 .story-link { display: grid; gap: 10px; align-content: start; font: 400 14px/20px var(--font-sans-serif); }
 .story-image { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .story h2 { font: 400 32px/0.96 var(--pen); letter-spacing: normal; }
-.nav-link:hover, .lead-link:hover h1, .story-link:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.nav-link:hover, .story-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
 a:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 4px; }
 .redaction { border-top: 1px solid var(--rule); padding-block: 48px; display: grid; grid-template-columns: 21.25% 1fr; gap: 5%; }
 .redaction h2 { font: 400 44px/1 var(--pen); max-width: 220px; }

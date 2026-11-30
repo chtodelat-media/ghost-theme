@@ -4,7 +4,7 @@
     <article class="lead {{post_class}}">
         <a class="lead-link{{#unless feature_image}} text-only{{/unless}}" href="{{url}}">
             <div class="lead-copy">
-                <h1>{{title}}</h1>
+                <h1><span class="story-title">{{title}}</span></h1>
                 {{#if excerpt}}<p>{{excerpt words="34"}}</p>{{/if}}
                 <span class="byline">{{authors autolink="false"}}</span>
             </div>
