@@ -1,0 +1,12 @@
+{{!< default}}
+<section class="wrap recent">
+    <h1>Спецпроекты</h1>
+    {{#if posts}}
+        <div class="story-grid">
+            {{#foreach posts}}{{> "card"}}{{/foreach}}
+        </div>
+        {{#if pagination.pages}}{{pagination}}{{/if}}
+    {{else}}
+        <p>Здесь появятся спецпроекты редакции.</p>
+    {{/if}}
+</section>

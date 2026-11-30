@@ -20,9 +20,7 @@
     <nav class="wrap masthead-inner" aria-label="Основная навигация">
         <div class="masthead-links">
             <a class="nav-link" href="{{@site.url}}/#articles">Статьи</a>
-            {{#get "tags" filter="slug:spetsproekty" limit="1"}}
-                {{#foreach tags}}<a class="nav-link" href="{{url}}">Спецпроекты</a>{{/foreach}}
-            {{/get}}
+            <a class="nav-link" href="{{@site.url}}/spetsproekty/">Спецпроекты</a>
         </div>
         <a class="brand" href="{{@site.url}}" aria-label="{{@site.title}}">
             <img src="{{asset "brand/logo.png"}}" alt="" width="110" height="67">

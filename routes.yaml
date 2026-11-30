@@ -1,0 +1,13 @@
+routes:
+  /spetsproekty/:
+    controller: channel
+    filter: tag:spetsproekty
+    template: spetsproekty
+
+collections:
+  /:
+    permalink: /{slug}/
+    template: index
+
+taxonomies:
+  author: /author/{slug}/
