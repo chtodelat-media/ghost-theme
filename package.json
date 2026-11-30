@@ -52,6 +52,12 @@
         "defaults"
     ],
     "config": {
+        "custom": {
+            "dark_accent_color": {
+                "type": "color",
+                "default": "#8fc7ff"
+            }
+        },
         "card_assets": true,
         "posts_per_page": 9,
         "image_sizes": {
