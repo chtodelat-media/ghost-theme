@@ -1,18 +1,7 @@
 {{!< default}}
 <div class="wrap"{{#unless posts.[1]}} id="articles"{{/unless}}>
     {{#foreach posts limit="1"}}
-    <article class="lead {{post_class}}">
-        <a class="lead-link{{#unless feature_image}} text-only{{/unless}}" href="{{url}}">
-            <div class="lead-copy">
-                <h1><span class="story-title">{{title}}</span></h1>
-                {{#if excerpt}}<p>{{excerpt words="34"}}</p>{{/if}}
-                <span class="byline">{{authors autolink="false"}}</span>
-            </div>
-            {{#if feature_image}}
-            <img class="lead-image" src="{{img_url feature_image size="l"}}" alt="{{feature_image_alt}}" fetchpriority="high">
-            {{/if}}
-        </a>
-    </article>
+    {{> "lead" homepage=true priority=true}}
     {{/foreach}}
 
     <div{{#if posts.[1]}} id="articles"{{/if}}>

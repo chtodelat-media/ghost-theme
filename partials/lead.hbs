@@ -1,0 +1,16 @@
+<article class="lead {{post_class}}">
+    <a class="lead-link{{#unless feature_image}} text-only{{/unless}}" href="{{url}}">
+        <div class="lead-copy">
+            {{#if homepage}}
+                <h1><span class="story-title">{{title}}</span></h1>
+            {{else}}
+                <h2><span class="story-title">{{title}}</span></h2>
+            {{/if}}
+            {{#if excerpt}}<p>{{excerpt words="34"}}</p>{{/if}}
+            {{> "card-meta"}}
+        </div>
+        {{#if feature_image}}
+        <img class="lead-image" src="{{img_url feature_image size="l"}}" alt="{{feature_image_alt}}" {{#if priority}}fetchpriority="high"{{else}}loading="lazy"{{/if}}>
+        {{/if}}
+    </a>
+</article>

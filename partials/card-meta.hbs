@@ -1,0 +1,6 @@
+<span class="story-meta">
+    {{#unless authorArchive}}<span class="byline">{{authors autolink="false"}}</span>{{/unless}}
+    {{#if published_at}}
+        <time datetime="{{date published_at format="YYYY-MM-DD"}}">{{date published_at format="D MMMM YYYY"}}</time>
+    {{/if}}
+</span>

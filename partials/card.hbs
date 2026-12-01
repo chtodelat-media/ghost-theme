@@ -9,6 +9,6 @@
             <h2><span class="story-title">{{title}}</span></h2>
         {{/if}}
         {{#if excerpt}}<p>{{excerpt words="20"}}</p>{{/if}}
-        {{#unless authorArchive}}<span class="byline">{{authors autolink="false"}}</span>{{/unless}}
+        {{> "card-meta"}}
     </a>
 </article>
