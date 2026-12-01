@@ -30,6 +30,7 @@
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
+.post-title + .gh-content { margin-top: var(--post-title-gap); }
 
 .post-byline {
     display: flex;
