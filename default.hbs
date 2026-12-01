@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{asset "built/index.css"}}" />
     <link rel="stylesheet" href="{{asset "css/editorial.css"}}" />
 
-    <title>{{meta_title}}</title>
+    <title>{{#match statusCode 404}}Страница не найдена · {{@site.title}}{{else}}{{meta_title}}{{/match}}</title>
 
     {{ghost_head}}
     {{#if @custom.dark_accent_color}}
@@ -35,9 +35,11 @@
 
 <main class="gh-main">{{{body}}}</main>
 
-<footer class="wrap colophon">
-    <span>Стихийная редакция <span class="signature">«Что делать?»</span></span>
-    <span>♥️ Сделано в Саратове</span>
+<footer class="colophon">
+    <div class="wrap colophon-inner">
+        <span>Стихийная редакция <span class="signature">«Что делать?»</span></span>
+        <span>♥️ Сделано в Саратове</span>
+    </div>
 </footer>
 
 </div>
