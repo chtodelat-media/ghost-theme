@@ -1,7 +1,11 @@
 routes:
-  /spetsproekty/:
+  /posts/:
     controller: channel
-    filter: tag:spetsproekty
+    filter: tag:-project
+    template: index
+  /projects/:
+    controller: channel
+    filter: tag:project
     template: spetsproekty
 
 collections:

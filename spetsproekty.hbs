@@ -1,12 +1,14 @@
 {{!< default}}
-<section class="wrap recent">
-    <h1>Спецпроекты</h1>
-    {{#if posts}}
-        <div class="story-grid">
-            {{#foreach posts}}{{> "card"}}{{/foreach}}
-        </div>
-        {{#if pagination.pages}}{{pagination}}{{/if}}
-    {{else}}
-        <p>Здесь появятся спецпроекты редакции.</p>
-    {{/if}}
+<section class="post-layout">
+    <h1 class="post-title">Спецпроекты</h1>
+    <div class="wrap projects-feed">
+        {{#if posts}}
+            <div class="projects-list">
+                {{#foreach posts}}{{> "lead" priority=@first}}{{/foreach}}
+            </div>
+            {{#match pagination.pages ">" 1}}{{pagination}}{{/match}}
+        {{else}}
+            <p class="archive-empty">Здесь появятся спецпроекты редакции.</p>
+        {{/if}}
+    </div>
 </section>

@@ -1,8 +1,14 @@
 {{!< default}}
-<section class="wrap recent">
-    <h1>Статьи</h1>
-    <div class="story-grid">
-        {{#foreach posts}}{{> "card"}}{{/foreach}}
+<section class="post-layout">
+    <h1 class="post-title">Все статьи</h1>
+    <div class="wrap archive-feed">
+        {{#if posts}}
+            <div class="story-grid">
+                {{#foreach posts}}{{> "card"}}{{/foreach}}
+            </div>
+            {{#match pagination.pages ">" 1}}{{pagination}}{{/match}}
+        {{else}}
+            <p class="archive-empty">Публикаций пока нет.</p>
+        {{/if}}
     </div>
-    {{pagination}}
 </section>
