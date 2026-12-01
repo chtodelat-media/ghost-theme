@@ -81,7 +81,6 @@
     font: 400 14px/20px var(--font-sans-serif);
     text-align: left;
 }
-.post-layout + .gh-readmore:not(:has(a)) { display: none; }
 
 @media (max-width: 850px) {
     .post-layout {
