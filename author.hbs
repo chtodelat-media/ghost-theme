@@ -1,21 +1,15 @@
 {{!< default}}
 
-<div class="gh-page">
-    <div class="gh-container">
-
-        {{#author}}
-        <header class="gh-page-head">
+<div class="wrap author-page">
+    {{#author}}
+        <header class="author-profile">
             {{#if profile_image}}
-                <img class="gh-author-image" src="{{profile_image}}" alt="{{name}}" />
+                <img class="author-avatar" src="{{img_url profile_image size="s"}}" alt="" width="136" height="136">
             {{/if}}
-
-            <h1>{{name}}</h1>
-            {{#if bio}}
-                <p data-author-bio>{{bio}}</p>
-            {{/if}}
-
-            <div class="gh-author-meta">
-                <div class="gh-author-links" data-author-links>
+            <div class="author-info">
+                <h1 class="author-name">{{name}}</h1>
+                {{#if bio}}<p class="author-bio" data-author-bio>{{bio}}</p>{{/if}}
+                <div class="author-links" data-author-links>
                     {{#if website}}
                         <a href="{{website}}" target="_blank" rel="noopener" data-author-website>Личный сайт</a>
                     {{/if}}
@@ -27,23 +21,23 @@
                     {{/if}}
                 </div>
             </div>
-
-            {{#if cover_image}}
-                <img class="gh-page-image" src="{{cover_image}}" alt="{{name}}" />
-            {{/if}}
         </header>
-        {{/author}}
+        {{#if cover_image}}
+            <img class="author-cover" src="{{img_url cover_image size="l"}}" alt="">
+        {{/if}}
+    {{/author}}
 
-        <div class="gh-postfeed">
-        {{#foreach posts}}
-
-            {{> "card"}} {{!-- partials/card.hbs --}}
-
-        {{/foreach}}
-        </div>
-        {{pagination}}
-
-    </div>
+    <section class="author-posts" aria-labelledby="author-posts-title">
+        <h2 id="author-posts-title">Публикации</h2>
+        {{#if posts}}
+            <div class="story-grid">
+                {{#foreach posts}}{{> "card" authorArchive=true}}{{/foreach}}
+            </div>
+            {{#match pagination.pages ">" 1}}{{pagination}}{{/match}}
+        {{else}}
+            <p>У автора пока нет публикаций.</p>
+        {{/if}}
+    </section>
 </div>
 
 <script src="{{asset "js/author-links.js"}}" defer></script>

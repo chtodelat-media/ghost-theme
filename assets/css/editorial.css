@@ -20,6 +20,7 @@
     --rule: #a9bbc7;
     --pen: var(--gh-font-heading, Caveat), cursive;
     --font-sans-serif: var(--gh-font-body, Inter), Arial, sans-serif;
+    --editorial-sans: "Avenir Next", var(--font-sans-serif);
 }
 html { scroll-padding-top: var(--masthead-height); }
 html, body, .gh-viewport { background: var(--paper); color: var(--ink); }
@@ -65,9 +66,9 @@ html, body, .gh-viewport { background: var(--paper); color: var(--ink); }
 .recent { padding-block: 36px 72px; border-top: 1px solid var(--rule); }
 .recent > :is(h1,h2) { margin: 0 0 50px; text-align: center; font: 400 46px/1.15 var(--pen); }
 .story-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 64px 5%; }
-.story-link { display: grid; gap: 10px; align-content: start; font: 400 14px/20px var(--font-sans-serif); }
+.story-link { display: grid; gap: 10px; align-content: start; overflow-wrap: anywhere; font: 400 14px/20px var(--editorial-sans); }
 .story-image { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.story h2 { font: 400 32px/0.96 var(--pen); letter-spacing: normal; }
+.story :is(h2, h3) { font: 400 32px/0.96 var(--pen); letter-spacing: normal; }
 .masthead-links a { text-decoration: none; }
 .story-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

@@ -3,8 +3,12 @@
         {{#if feature_image}}
         <img class="story-image" src="{{img_url feature_image size="m"}}" alt="{{feature_image_alt}}" loading="lazy">
         {{/if}}
-        <h2><span class="story-title">{{title}}</span></h2>
+        {{#if authorArchive}}
+            <h3><span class="story-title">{{title}}</span></h3>
+        {{else}}
+            <h2><span class="story-title">{{title}}</span></h2>
+        {{/if}}
         {{#if excerpt}}<p>{{excerpt words="20"}}</p>{{/if}}
-        <span class="byline">{{authors autolink="false"}}</span>
+        {{#unless authorArchive}}<span class="byline">{{authors autolink="false"}}</span>{{/unless}}
     </a>
 </article>

@@ -1,0 +1,53 @@
+.author-page {
+    --profile-gap: 64px;
+    padding-block: var(--profile-gap) 80px;
+    color: #191b1c;
+    font-family: var(--editorial-sans);
+}
+
+.author-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    overflow-wrap: anywhere;
+}
+.author-avatar { flex: none; width: 136px; height: 136px; border-radius: 50%; object-fit: cover; }
+.author-info { display: grid; gap: 8px; min-width: 0; max-width: 504px; }
+.author-name { color: var(--accent); font: 700 58px/64px var(--pen); letter-spacing: normal; }
+.author-bio { font-size: 18px; line-height: 27px; }
+.author-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 17px; line-height: 24px; font-weight: 500; }
+.author-links:not(:has(a)) { display: none; }
+.author-cover { margin: var(--profile-gap) auto 0; }
+
+.author-posts { margin: var(--profile-gap) auto 0; }
+.author-posts > h2 { margin-bottom: 24px; color: var(--accent); font: 400 42px/49px var(--pen); }
+.author-posts .story-grid { align-items: start; }
+
+@media (max-width: 1100px) {
+    .author-page { --profile-gap: 48px; padding-bottom: 64px; }
+    .author-profile { gap: 24px; }
+    .author-avatar { width: 104px; height: 104px; }
+    .author-info { max-width: 480px; }
+    .author-bio { font-size: 17px; line-height: 25px; }
+    .author-links { font-size: 16px; }
+    .author-posts { max-width: 608px; }
+    .author-posts > h2 { font-size: 38px; line-height: 44px; }
+    .author-posts .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+}
+
+@media (max-width: 640px) {
+    .author-page { --profile-gap: 32px; padding-block: 36px 48px; }
+    .author-profile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; }
+    .author-avatar { width: 76px; height: 76px; }
+    .author-info { display: contents; }
+    .author-name { grid-column: 1 / -1; font-size: 40px; line-height: 44px; }
+    .author-avatar + .author-info .author-name { grid-column: 2; }
+    .author-bio, .author-links { grid-column: 1 / -1; margin-top: 16px; }
+    .author-bio { font-size: 16px; line-height: 24px; }
+    .author-links { column-gap: 18px; }
+    .author-bio:not([hidden]) + .author-links { margin-top: 8px; }
+    .author-posts { max-width: 272px; }
+    .author-posts > h2 { margin-bottom: 16px; font-size: 32px; line-height: 38px; }
+    .author-posts .story-grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+}
